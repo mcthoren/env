@@ -2,6 +2,8 @@
 
 colors=(cyan green1)
 HOST_N="$(hostname -s)"
+FONT='DejaVu Sans Mono'
+FSIZE=7
 
 xt_sel () {
 
@@ -9,15 +11,15 @@ xt_sel () {
 	COLOR=$colors[$NUM]
 	AA=0
 	# anti aliased fonts for the laptosp with resolutions to make it look nice.
-	[ "${HOST_N}" = "dust" -o "${HOST_N}" = sand -o "${HOST_N}" = "bolt" ] && AA=1
+	[ "${HOST_N}" = "dust" -o "${HOST_N}" = sand -o "${HOST_N}" = "bolt"  -o "${HOST_N}" = "taco" ] && AA=1
 
 	(( $# == 0 )) &&
 		{
 			[ "${AA}" = 1 ] || xterm -fg $COLOR &
-			[ "${AA}" = 1 ] && xterm -fa "*" -fs 7 -fg $COLOR &
+			[ "${AA}" = 1 ] && xterm -fa "${FONT}" -fs $FSIZE -fg $COLOR &
 		} || {
 			[ "${AA}" = 1 ] || xterm -fg $COLOR -geometry $1 &
-			[ "${AA}" = 1 ] && xterm -fa "*" -fs 7 -fg $COLOR -geometry $@ &
+			[ "${AA}" = 1 ] && xterm -fa "${FONT}" -fs $FSIZE -fg $COLOR -geometry $@ &
 		}
 }
 
@@ -53,6 +55,7 @@ else
 	TL="111x26+0+0"
 	TR="111x26-0+0"
 	FULL="225x56+0+0"
+	FSIZE=9
 fi
 
 (($#==0)) && xt_sel 
